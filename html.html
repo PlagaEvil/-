@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>أدوات ديسكورد </title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+</head>
+<body class="text-gray-200 min-h-screen flex flex-col">
+<nav class="bg-[#2b2d31] border-b border-[#3f4147]"></nav>
+<nav class="bg-[#2b2d31] border-b border-[#3f4147]">
+<div class="max-w-6xl mx-auto flex justify-between items-center p-5">
+<div class="flex items-center gap-3">
+<i class="fab fa-discord text-4xl text-[#5865F2]"></i>
+<h1 class="text-2xl font-bold">أدوات ديسكورد</h1>
+</div>
+<span class="bg-[#232428] px-4 py-2 rounded-full text-sm">كل ما تحتاجه لسيرفرك</span>
+</div>
+</nav>
+
+<main class="max-w-6xl mx-auto w-full p-6 pt-24 flex-1">
+<div class="text-center mb-10">
+<h2 class="text-4xl font-extrabold mb-3">مجموعة أدوات ديسكورد الاحترافية</h2>
+<p class="text-gray-400">ابحث عن أفضل البوتات والمواقع والأدوات.</p>
+<div class="max-w-lg mx-auto mt-6 relative">
+<i class="fas fa-search absolute right-4 top-4 text-gray-500"></i>
+<input id="searchInput" onkeyup="filterTools()" placeholder="ابحث..." class="w-full bg-[#111214] border border-[#3f4147] rounded-xl py-3 pr-12 pl-4 focus:ring-2 focus:ring-[#5865F2] outline-none">
+</div>
+<p class="mt-4 text-gray-400">عدد الأدوات: 40 <span id="toolCount"></span></p>
+</div>
+
+<div id="toolsGrid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+<p id="noResults" class="hidden text-center text-gray-400 mt-10">لم يتم العثور على أي أداة.</p>
+</main>
+
+<footer class="bg-[#111214] border-t border-[#2b2d31] text-center py-5 text-gray-500">
+  © 2026 PlagaEvil
+</footer>
+
+<script>
+const tools=[
+    ["Mee6 Bot","fa-robot","إدارة السيرفر والمستويات والترحيب التلقائي.","https://mee6.xyz","bots"],
+    ["Carl-bot","fa-shield-halved","نظام التعديل التلقائي الاحترافي AutoMod وسجلات الأحداث.","https://carl.gg","bots"],
+    ["Dyno","fa-gears","لوحة تحكم كاملة لإدارة السيرفر والحماية من التخريب.","https://dyno.gg","bots"],
+    ["ProBot","fa-crown","بوت عربي مميز للترحيب، المستويات، والموسيقى والألعاب.","https://probot.io","bots"],
+    ["YAGPDB","fa-terminal","بوت متقدم جداً يمنحك تخصيصاً غير محدود لأوامر السيرفر.","https://yagpdb.xyz","bots"],
+    ["Arcane","fa-wand-magic-sparkles","نظام مستويات وتفاعل متكامل لزيادة نشاط الأعضاء.","https://arcane.bot","bots"],
+    ["Ticket Tool","fa-ticket","إنشاء نظام تذاكر ودعم فني خاص بسيرفرك بسهولة.","https://tickettool.xyz","bots"],
+    ["Hydra","fa-music","بوت تشغيل موسيقى بجودة عالية مع أزرار تحكم سهلة.","https://hydra.bot","bots"],
+    ["Top.gg","fa-ranking-star","أكبر منصة لاكتشاف البوتات وتصفح تقييماتها.","https://top.gg","bots"],
+    ["Discord Bot List","fa-list","دليل شامل للبحث عن البوتات وتصنيفاتها المختلفة.","https://discordbotlist.com","bots"],
+    ["Disboard","fa-server","موقع لنشر ورشق سيرفرك في قائمة السيرفرات العامة لدعم النمو.","https://disboard.org","bots"],
+    ["Discords","fa-globe","دليل وقائمة عامة لاستكشاف السيرفرات حسب الاهتمامات.","https://discords.com","bots"],
+    ["Developer Portal","fa-code","البوابة الرسمية للمطورين لإنشاء وإدارة بوتات ديسكورد.","https://discord.com","dev"],
+    ["Discord API Docs","fa-book","التوثيق الرسمي والمستندات البرمجية لبناء تطبيقات ديسكورد.","https://discord.com","dev"],
+    ["Discord Status","fa-heart-pulse","مراقبة حالة خوادم ديسكورد الرسمية ومعرفة الأعطال الحالية.","https://discordstatus.com","dev"],
+    ["Discord Support","fa-circle-question","مركز المساعدة والدعم الفني الرسمي لحل مشاكل الحسابات.","https://discord.com","dev"],
+    ["Discord Safety","fa-lock","مركز الأمان الرسمي لتعلم نصائح حماية سيرفرك وحسابك.","https://discord.com","dev"],
+    ["Emoji.gg","fa-face-smile","تحميل آلاف الإيموجيات المتحركة والعادية الجاهزة لسيرفرك.","https://emoji.gg","design"],
+    ["Discord Fonts","fa-heading","زخرفة النصوص وتغيير الخطوط الإنجليزية لاستخدامها بالسيرفر.","https://lingojam.com","design"],
+    ["Canva","fa-palette","أداة تصميم سهلة لإنشاء الشعارات (Logos) والبنرات الاحترافية.","https://canva.com","design"],
+    ["Remove.bg","fa-image","إزالة خلفية أي صورة فوراً وبذكاء اصطناعي لجعلها شفافة.","https://remove.bg","design"],
+    ["Coolors","fa-fill-drip","توليد وتناسق لوحات الألوان لتنسيق غرف (Channels) سيرفرك.","https://coolors.co","design"],
+    ["Figma","fa-pen-ruler","أداة متقدمة لتصميم واجهات المستخدم والشعارات بشكل تعاوني.","https://figma.com","design"],
+    ["TinyPNG","fa-file-image","ضغط حجم الصور والبانرات بدون تقليل جودتها لتسريع رفعها.","https://tinypng.com","design"],
+    ["Replit","fa-laptop-code","بيئة برمجية سحابية لكتابة وتشغيل البوتات مباشرة من المتصفح.","https://replit.com","dev"],
+    ["Railway","fa-train","منصة استضافة سحابية حديثة لرفع ملفات البوتات وتشغيلها 24/7.","https://railway.app","dev"],
+    ["Render","fa-cloud","استضافة ويب مجانية ومدفوعة لتشغيل السكربتات والتطبيقات.","https://render.com","dev"],
+   ["GitHub","fa-brands fa-github","أكبر منصة لاستضافة ومشاركة الأكواد البرمجية وبناء المشاريع.","https://github.com","dev"],
+    ["LottieFiles","fa-film","ملفات أنيميشن ورسوم متحركة خفيفة الوزن لتزيين المواقع والسيرفرات.","https://lottiefiles.com","design"],
+    ["Shields.io","fa-shield","توليد شارات وعلامات رقمية (Badges) لعرضها في مشاريع GitHub.","https://shields.io","dev"],
+    ["JSON Formatter","fa-code","تنسيق وترتيب ملفات الـ JSON لجعلها مقروءة وواضحة.","https://jsonformatter.org","dev"],
+    ["JSONLint","fa-check","فحص واختبار صحة ملفات JSON واكتشاف الأخطاء البرمجية فيها.","https://jsonlint.com","dev"],
+    ["Regex101","fa-magnifying-glass","أداة لاختبار التعابير النمطية (Regular Expressions) وتجربتها.","https://regex101.com","dev"],
+    ["Cloudinary","fa-cloud-arrow-up","مساحة تخزين سحابية لرفع الصور والملفات والحصول على روابط مباشرة.","https://cloudinary.com","dev"]
+    ["Wick","fa-shield","بوت حماية متقدم ضد السبام والرايد والهجمات.","https://wickbot.com","bots"],
+    ["Sapphire","fa-gem","بوت إدارة وترحيب وحماية مع أوامر متقدمة.","https://sapph.xyz","bots"],
+    ["Bloxlink","fa-user-check","ربط حسابات Roblox مع ديسكورد وإدارة مجتمعات الألعاب.","https://blox.link","bots"],
+    ["Statbot","fa-chart-line","تحليل نشاط الأعضاء وإحصائيات السيرفر.","https://statbot.net","bots"],
+    ["Sesh","fa-calendar","تنظيم الفعاليات والمواعيد والتذكيرات داخل السيرفر.","https://sesh.fyi","bots"],
+    ["GiveawayBot","fa-gift","إنشاء مسابقات وسحوبات تلقائية داخل السيرفر.","https://giveawaybot.party","bots"],
+];
+const grid=document.getElementById("toolsGrid");
+tools.forEach(t=>{
+grid.innerHTML+=`
+<div class="tool-card bg-[#2b2d31] border border-[#3f4147] rounded-xl p-6 flex flex-col justify-between">
+<div>
+<div class="flex justify-between mb-4">
+<div class="bg-[#5865F2]/10 p-3 rounded-lg text-[#5865F2]"><i class="fa-solid ${t[1]} text-2xl"></i></div>
+
+</div>
+<h3 class="tool-title text-xl font-bold mb-2">${t[0]}</h3>
+<p class="text-gray-400">${t[2]}</p>
+</div>
+<a target="_blank" href="${t[3]}" class="mt-5 bg-[#5865F2] hover:bg-[#4752c4] text-center rounded-xl py-3 font-semibold">
+<i class="fa-solid fa-arrow-up-right-from-square ml-2"></i>زيارة الموقع
+</a>
+</div>`;
+});
+document.getElementById("toolCount").textContent=tools.length;
+function filterTools(){
+const v=searchInput.value.toLowerCase();
+let found=0;
+document.querySelectorAll(".tool-card").forEach(c=>{
+const ok=c.innerText.toLowerCase().includes(v);
+c.style.display=ok?"flex":"none";
+if(ok)found++;
+});
+noResults.classList.toggle("hidden",found>0);
+}
+</script>
+</body>
+</html>
